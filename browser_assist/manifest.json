@@ -1,0 +1,32 @@
+{
+    "manifest_version": 3,
+    "name": "JobPilot Browser Assist",
+    "version": "1.0.0",
+    "description": "Sends the current public job page to your local JobPilot backend for keyword extraction, match scoring, and outreach draft suggestions. All logic runs locally.",
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "http://localhost:8000/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "JobPilot Assist"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "icons": {
+        "48": "icon48.png"
+    }
+}

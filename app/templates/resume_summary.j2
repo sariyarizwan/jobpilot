@@ -1,0 +1,15 @@
+{% set role_focus = role_family | default("data engineering") %}
+{% if tone == "aggressive" %}
+Results-driven {{ role_focus }} professional with demonstrated expertise in hands-on delivery of
+{{ required_skills[:4] | join(", ") }}, and {{ tools[:2] | join(", ") }}.
+{{ original_summary }}
+Actively targeting impactful {{ role_focus }} opportunities where I can architect and own
+end-to-end solutions at scale.
+{% elif tone == "conservative" %}
+{{ original_summary }}
+{% else %}
+Experienced {{ role_focus }} professional with a proven track record in
+{{ required_skills[:3] | join(", ") }}{% if tools %} and {{ tools[:2] | join(", ") }}{% endif %}.
+{{ original_summary | truncate(300) }}
+Passionate about building scalable, maintainable data systems and delivering measurable impact.
+{% endif %}
